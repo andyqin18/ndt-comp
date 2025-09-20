@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Competition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-sm">
+        <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="#home" class="text-2xl font-bold text-gray-800">Compete Now</a>
+            <div id="nav-links" class="flex items-center space-x-6">
+                <a href="#home" class="text-gray-600 hover:text-blue-600 transition-colors hidden md:block">Home</a>
+                <a href="#info" class="text-gray-600 hover:text-blue-600 transition-colors hidden md:block">Info & Rubrics</a>
+                <a href="#travel" class="text-gray-600 hover:text-blue-600 transition-colors hidden md:block">Travel</a>
+                <button id="auth-button" class="bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Log In</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow container mx-auto p-4 md:p-8">
+        
+        <!-- Public Sections -->
+        <section id="public-section" class="flex flex-col items-center justify-center space-y-8">
+
+            <!-- Home Section -->
+            <div id="home-view" class="w-full max-w-4xl bg-white shadow-md rounded-lg p-8">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Welcome to the Academic Competition!</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    We're excited to host the annual competition. This website is your hub for all things related to the event, from registration and submission to travel information and official rubrics. We look forward to seeing your amazing projects!
+                </p>
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="p-6 bg-blue-50 rounded-lg shadow-inner">
+                        <h3 class="text-xl font-semibold text-blue-800">5,000+ Students</h3>
+                        <p class="text-sm text-blue-600 mt-1">From around the globe.</p>
+                    </div>
+                    <div class="p-6 bg-blue-50 rounded-lg shadow-inner">
+                        <h3 class="text-xl font-semibold text-blue-800">30+ Categories</h3>
+                        <p class="text-sm text-blue-600 mt-1">From STEM to Humanities.</p>
+                    </div>
+                    <div class="p-6 bg-blue-50 rounded-lg shadow-inner">
+                        <h3 class="text-xl font-semibold text-blue-800">1st Place Prize</h3>
+                        <p class="text-sm text-blue-600 mt-1">Worth $10,000.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info & Rubrics Section -->
+            <div id="info-view" class="w-full max-w-4xl bg-white shadow-md rounded-lg p-8 hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Competition Info & Rubrics</h2>
+                <div class="prose max-w-none text-gray-600">
+                    <p>This section contains all the rules, guidelines, and judging rubrics for this year's competition. Please review them carefully before submitting your work.</p>
+                    <ul class="list-disc list-inside space-y-2 mt-4">
+                        <li>Official Competition Guidelines</li>
+                        <li>Judging Rubric for Project Submissions</li>
+                        <li>Guidelines for Team Formation</li>
+                        <li>Rules for Ethical Conduct and Plagiarism</li>
+                    </ul>
+                    <p class="mt-4">
+                        <a href="#" class="text-blue-600 font-medium hover:underline">Download the full rulebook (PDF)</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Travel Section -->
+            <div id="travel-view" class="w-full max-w-4xl bg-white shadow-md rounded-lg p-8 hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Travel & Accommodation</h2>
+                <div class="prose max-w-none text-gray-600">
+                    <p>Details on travel, accommodation, and venue information for all participants. Please book your travel early to secure the best rates.</p>
+                    <ul class="list-disc list-inside space-y-2 mt-4">
+                        <li>Venue address and directions</li>
+                        <li>Recommended hotels with special rates</li>
+                        <li>Airport transportation options</li>
+                        <li>On-site check-in process</li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- User Dashboard Section (hidden by default) -->
+        <section id="user-dashboard-section" class="w-full max-w-xl mx-auto hidden">
+            <div class="bg-white shadow-md rounded-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Welcome, <span id="user-email-display">User</span>!</h2>
+                <p class="text-gray-500 mb-6">Your dashboard for submissions and competition info.</p>
+
+                <h3 class="text-2xl font-semibold text-gray-700 mb-4">File Submission</h3>
+                <form id="submission-form" class="space-y-4">
+                    <div>
+                        <label for="project-title" class="block text-sm font-medium text-gray-700">Project Title</label>
+                        <input type="text" id="project-title" class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label for="file-upload" class="block text-sm font-medium text-gray-700">Upload Project File (.zip, .pdf)</label>
+                        <input type="file" id="file-upload" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" required>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors">
+                        Submit Project
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard Section (hidden by default) -->
+        <section id="admin-dashboard-section" class="w-full max-w-3xl mx-auto hidden">
+            <div class="bg-white shadow-md rounded-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Admin Dashboard</h2>
+                <p class="text-gray-500 mb-6">Manage all user submissions and data.</p>
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <p class="text-gray-600 text-sm">
+                        This section would display a list of all user submissions, with options to download files, view user details, and manage competition forms.
+                    </p>
+                    <p class="mt-2 text-sm font-medium text-red-500">
+                        (Backend functionality is required to populate this data.)
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login/Registration Modal -->
+        <div id="auth-modal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center p-4 z-50 hidden">
+            <div class="bg-white shadow-xl rounded-2xl p-8 max-w-sm w-full">
+                
+                <!-- Login Form -->
+                <div id="login-form">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-6">Log In</h2>
+                    <form id="login-fields" class="space-y-4">
+                        <div>
+                            <label for="login-email" class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="login-email" class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        </div>
+                        <div>
+                            <label for="login-password" class="block text-sm font-medium text-gray-700">Password</label>
+                            <input type="password" id="login-password" class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors">Log In</button>
+                    </form>
+                    <p class="mt-4 text-center text-sm text-gray-500">
+                        Don't have an account? <a href="#" id="show-register" class="text-blue-600 hover:text-blue-700 font-medium">Register</a>
+                    </p>
+                    <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Registration Form (hidden by default) -->
+                <div id="register-form" class="hidden">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-6">Register</h2>
+                    <form id="register-fields" class="space-y-4">
+                        <div>
+                            <label for="register-email" class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="register-email" class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        </div>
+                        <div>
+                            <label for="register-password" class="block text-sm font-medium text-gray-700">Password</label>
+                            <input type="password" id="register-password" class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-green-700 transition-colors">Register</button>
+                    </form>
+                    <p class="mt-4 text-center text-sm text-gray-500">
+                        Already have an account? <a href="#" id="show-login" class="text-green-600 hover:text-green-700 font-medium">Log In</a>
+                    </p>
+                    <button id="close-modal2" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message Box -->
+        <div id="message-box" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-lg p-6 shadow-xl max-w-sm w-full">
+                <h3 id="message-title" class="text-xl font-bold mb-2 text-gray-800"></h3>
+                <p id="message-text" class="text-gray-600 mb-4"></p>
+                <div class="flex justify-end">
+                    <button id="close-message" class="bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">OK</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-4 text-center text-sm text-gray-400">
+            © 2024 Academic Competition. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        const users = {};
+        const state = { isLoggedIn: false, isAdmin: false, userEmail: null };
+
+        const showMessage = (title, message) => {
+            document.getElementById('message-title').textContent = title;
+            document.getElementById('message-text').textContent = message;
+            document.getElementById('message-box').classList.remove('hidden');
+        };
+
+        const updateUI = () => {
+            const authButton = document.getElementById('auth-button');
+            const publicNav = document.querySelectorAll('#nav-links a');
+            const userNav = document.getElementById('user-dashboard-nav');
+            const adminNav = document.getElementById('admin-dashboard-nav');
+            
+            if (state.isLoggedIn) {
+                authButton.textContent = 'Log Out';
+                authButton.onclick = handleLogout;
+                // Dynamically show user/admin nav links
+                publicNav.forEach(link => link.classList.add('hidden'));
+                if (state.isAdmin) {
+                    // This section would likely be dynamic
+                }
+            } else {
+                authButton.textContent = 'Log In';
+                authButton.onclick = handleAuthButtonClick;
+                publicNav.forEach(link => link.classList.remove('hidden'));
+            }
+        };
+
+        const showSection = (id) => {
+            document.querySelectorAll('main section').forEach(section => section.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        };
+
+        const handleAuthButtonClick = () => {
+            if (state.isLoggedIn) {
+                handleLogout();
+            } else {
+                document.getElementById('auth-modal').classList.remove('hidden');
+            }
+        };
+
+        const handleLogout = () => {
+            state.isLoggedIn = false;
+            state.isAdmin = false;
+            state.userEmail = null;
+            updateUI();
+            showSection('public-section');
+            showMessage('Logged Out', 'You have been successfully logged out.');
+        };
+
+        // Event listeners for UI interactions
+        document.getElementById('auth-button').addEventListener('click', handleAuthButtonClick);
+        document.getElementById('close-modal').addEventListener('click', () => {
+            document.getElementById('auth-modal').classList.add('hidden');
+        });
+        document.getElementById('close-modal2').addEventListener('click', () => {
+            document.getElementById('auth-modal').classList.add('hidden');
+        });
+        document.getElementById('close-message').addEventListener('click', () => {
+            document.getElementById('message-box').classList.add('hidden');
+        });
+        document.getElementById('show-register').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-form').classList.remove('hidden');
+        });
+        document.getElementById('show-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('login-form').classList.remove('hidden');
+        });
+        document.getElementById('login-fields').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            // This is placeholder logic. A real app needs a backend for authentication.
+            if (users[email] && users[email].password === password) {
+                state.isLoggedIn = true;
+                state.userEmail = email;
+                state.isAdmin = email === 'admin@comp.com'; // Simple admin check
+                document.getElementById('auth-modal').classList.add('hidden');
+                updateUI();
+                if (state.isAdmin) {
+                    showSection('admin-dashboard-section');
+                } else {
+                    document.getElementById('user-email-display').textContent = email;
+                    showSection('user-dashboard-section');
+                }
+            } else {
+                showMessage('Login Failed', 'Invalid email or password.');
+            }
+        });
+        document.getElementById('register-fields').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            
+            // This is placeholder logic. A real app needs a backend for this.
+            if (users[email]) {
+                showMessage('Registration Failed', 'This email is already registered.');
+            } else {
+                users[email] = { password: password };
+                showMessage('Success!', 'Registration successful. You can now log in.');
+                document.getElementById('register-form').classList.add('hidden');
+                document.getElementById('login-form').classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('submission-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('project-title').value;
+            const file = document.getElementById('file-upload').files[0];
+            
+            if (file) {
+                // This would be an API call to your backend
+                console.log(`Submitting project: ${title} with file: ${file.name}`);
+                showMessage('Submission Received', 'Your project has been submitted. Thank you!');
+            } else {
+                showMessage('Error', 'Please select a file to upload.');
+            }
+        });
+
+        // Navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const publicSection = document.getElementById('public-section');
+                const views = ['home-view', 'info-view', 'travel-view'];
+                
+                if (views.includes(targetId)) {
+                    views.forEach(view => document.getElementById(view).classList.add('hidden'));
+                    document.getElementById(targetId).classList.remove('hidden');
+                    showSection('public-section');
+                } else {
+                    showSection(targetId);
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
